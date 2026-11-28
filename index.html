@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ทุ่งรับน้ำใจ: ต้นแบบเว็บ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F8FA;--sf:#fff;--tx:#0B2E3F;--mt:#3E5C6B;--hd:#0B4F6C;--pr:#0B4F6C;--onpr:#fff;--ac:#F2A33A;--bd:#D3E2E8;--or:#FFE3C2;--ort:#6B3700;--gn:#D4F0E0;--gnt:#14532D;--bl:#D9EAFB;--blt:#1B4572;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1B22;--sf:#13303D;--tx:#E6F1F5;--mt:#A9C4CF;--hd:#0A3A50;--pr:#5FB7D6;--onpr:#0B2E3F;--bd:#244A5A;--or:#4A3314;--ort:#FFD9A8;--gn:#17442E;--gnt:#BDEBD0;--bl:#1A3A5C;--blt:#C6DEFA}}
+:root[data-theme="dark"]{--bg:#0C1B22;--sf:#13303D;--tx:#E6F1F5;--mt:#A9C4CF;--hd:#0A3A50;--pr:#5FB7D6;--onpr:#0B2E3F;--bd:#244A5A;--or:#4A3314;--ort:#FFD9A8;--gn:#17442E;--gnt:#BDEBD0;--bl:#1A3A5C;--blt:#C6DEFA}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",sans-serif;line-height:1.55;font-size:16px}
+.top{background:var(--hd);color:#fff;padding:14px 16px 0}.wrap{max-width:980px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}.dp{width:34px;height:34px;border-radius:10px;background:var(--ac);display:flex;align-items:center;justify-content:center}
+.note{font-size:13px;color:#CFE8F1;margin:2px 0 10px}
+.tabs{display:flex;gap:4px;overflow-x:auto}.tabs button{flex:none;min-height:46px;padding:0 18px;border:0;border-radius:12px 12px 0 0;background:transparent;color:#DDEFF5;font:600 15px "Noto Sans Thai",sans-serif;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--bg);color:var(--tx)}
+main{max-width:980px;margin:0 auto;padding:16px}
+.hint{background:var(--or);color:var(--ort);border-radius:14px;padding:12px 16px;font-weight:600;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.sn{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:10px;text-align:center}.sn b{display:block;font-size:26px;color:var(--pr)}.sn span{font-size:13px;color:var(--mt)}
+.cd{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.cd h3,h2{margin:0}h2{font-size:20px;margin:6px 0 10px}.cd p{margin:0}.m{color:var(--mt);font-size:14px}
+.tg{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-right:4px}.o{background:var(--or);color:var(--ort)}.g{background:var(--gn);color:var(--gnt)}.b{background:var(--bl);color:var(--blt)}
+button.btn{min-height:46px;border:0;border-radius:12px;background:var(--ac);color:#0B2E3F;font:700 15px "Noto Sans Thai",sans-serif;padding:0 18px;cursor:pointer}
+button.alt{background:transparent;border:2px solid var(--pr);color:var(--pr)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.seg button{min-height:46px;padding:0 16px;border-radius:12px;border:2px solid var(--pr);background:var(--sf);color:var(--pr);font:700 14px "Noto Sans Thai",sans-serif;cursor:pointer}.seg button[aria-pressed="true"]{background:var(--pr);color:var(--onpr)}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}input,select{min-height:44px;border:1px solid var(--bd);border-radius:10px;padding:0 12px;background:var(--sf);color:var(--tx);font:15px "Noto Sans Thai",sans-serif}
+.ck{flex-direction:row;align-items:center;gap:8px;min-height:44px}.ck input{min-height:20px;width:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>label{flex:1;min-width:130px}
+.bar{height:12px;border-radius:6px;background:var(--bd)}.bar i{display:block;height:12px;border-radius:6px;background:var(--pr)}
+.sum{background:var(--sf);border:1px dashed var(--pr);border-radius:14px;padding:14px;margin:12px 0}
+.empty{color:var(--mt);padding:18px;text-align:center;border:1px dashed var(--bd);border-radius:14px}
+.ft{max-width:980px;margin:0 auto;padding:8px 16px 32px;font-size:13px;color:var(--mt);display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}.ft button{background:none;border:0;color:var(--pr);text-decoration:underline;min-height:44px;font:14px "Noto Sans Thai",sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand"><span class="dp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2E3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>ทุ่งรับน้ำใจ</div>
+<p class="note">ต้นแบบจำลองการใช้งาน · ข้อมูลทั้งหมดเป็นตัวอย่างในหน้านี้ ไม่ถูกบันทึกถาวร</p>
+<div class="tabs" role="tablist" id="tabs"></div></div></header>
+<main id="app"></main>
+<div class="ft"><span>แนวคิดจากการลงพื้นที่บางบาล · ภาพจำลองเพื่อการเรียนรู้</span><button data-act="reset">เริ่มจำลองใหม่</button></div>
+<script>
+var TABS=[["lead","1 แกนนำชุมชน"],["vol","2 อาสาสมัคร"],["data","3 ข้อมูลของชุมชน"]];
+var NEED={old:"ผู้สูงอายุอยู่คนเดียว",bed:"ผู้ป่วยติดเตียง",gen:"บ้านทั่วไป"};
+var ROLES={stu:"นักศึกษา กยศ.",csr:"CSR องค์กร",elec:"ช่างไฟ",rep:"ช่างซ่อม"};
+var S;
+function seed(){return{tab:"lead",role:"stu",open:null,next:4,houses:[
+{id:1,no:"ตัวอย่าง 1",vil:"1",need:"old",elec:false,pri:true,st:"wait"},
+{id:2,no:"ตัวอย่าง 2",vil:"2",need:"bed",elec:true,pri:true,st:"wait"},
+{id:3,no:"ตัวอย่าง 3",vil:"3",need:"gen",elec:false,pri:false,st:"wait"}]};}
+S=seed();
+function e(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function cnt(st){return S.houses.filter(function(h){return h.st===st}).length}
+function done(){return S.houses.filter(function(h){return h.st==="done"})}
+function hint(){
+ if(S.tab==="lead")return cnt("wait")?"ขั้นที่ 1: แกนนำเพิ่มบ้านเข้าคิว หรือกดสลับ “ด่วน” แล้วไปแท็บ “อาสาสมัคร”":"ทุกบ้านมีคนรับงานแล้ว ไปดูแท็บ “ข้อมูลของชุมชน”";
+ if(S.tab==="vol"&&S.role==="rep")return S.houses.some(function(h){return h.rep==="wait"})?"ช่างซ่อมกด “รับงานซ่อม” ที่บ้านที่ล้างเสร็จแล้ว แล้วกด “ซ่อมเสร็จ” เมื่อทำงานเสร็จ":"ยังไม่มีงานซ่อม ให้สลับเป็นบทบาทอื่น ล้างบ้านแล้วติ๊ก “ต้องซ่อมต่อ” ตอนบันทึกข้อมูลก่อน";
+ if(S.tab==="vol")return cnt("booked")?"ขั้นที่ 3: ล้างเสร็จแล้ว กด “บันทึกข้อมูลหลังล้าง” ที่บ้านที่จองไว้":"ขั้นที่ 2: เลือกบทบาท แล้วกด “จองคิว” ที่บ้านที่ต้องการช่วย";
+ return done().length?"ข้อมูลที่อาสากรอกถูกรวมเป็นฐานข้อมูลของชุมชนแล้ว ใช้ประกอบการเจรจาขอเยียวยา":"ยังไม่มีข้อมูล ลองไปบันทึกหลังล้างบ้านที่แท็บ “อาสาสมัคร” ก่อน";}
+function card(h,extra){return '<div class="cd"><div><strong>บ้านเลขที่ '+e(h.no)+' หมู่ '+e(h.vil)+'</strong></div><div>'+(h.pri?'<span class="tg o">ด่วน</span>':'<span class="tg b">ทั่วไป</span>')+'<span class="tg b">'+NEED[h.need]+'</span>'+(h.elec?'<span class="tg o">ต้องตรวจไฟฟ้า</span>':'')+'</div><p class="m">สถานะ: '+({wait:"รอทีมอาสา",booked:"จองคิวแล้ว ("+e(h.by||"")+")",done:"ล้างเสร็จและบันทึกข้อมูลแล้ว"})[h.st]+'</p>'+(h.rep?'<p class="m">งานซ่อม: '+({wait:"รอช่างซ่อม",booked:"ช่างรับงานแล้ว",done:"ซ่อมเสร็จ"})[h.rep]+(h.rt?" ("+e(h.rt)+")":"")+'</p>':"")+(extra||"")+'</div>';}
+function vLead(){
+ var h='<div class="st"><div class="sn"><b>'+cnt("wait")+'</b><span>รอทีมอาสา</span></div><div class="sn"><b>'+cnt("booked")+'</b><span>จองคิวแล้ว</span></div><div class="sn"><b>'+cnt("done")+'</b><span>ล้างเสร็จ</span></div></div>';
+ h+='<div class="cd" style="margin-bottom:14px"><h2 style="margin-top:0">เพิ่มบ้านเข้าคิว</h2><div class="row"><label>บ้านเลขที่<input id="fno" placeholder="เช่น 45/2"></label><label>หมู่<input id="fvil" placeholder="เช่น 5"></label><label>ลักษณะบ้าน<select id="fneed"><option value="old">ผู้สูงอายุอยู่คนเดียว</option><option value="bed">ผู้ป่วยติดเตียง</option><option value="gen">บ้านทั่วไป</option></select></label></div><label class="ck"><input type="checkbox" id="felec">ต้องให้ช่างตรวจไฟฟ้าก่อนใช้งาน</label><label class="ck"><input type="checkbox" id="fpri">เป็นบ้านด่วน</label><button class="btn" data-act="add">+ เพิ่มเข้าคิว</button></div>';
+ h+='<h2>คิวบ้านของชุมชน (แกนนำเป็นผู้จัดลำดับ)</h2><div class="grid">';
+ S.houses.slice().sort(function(a,b){return (b.pri?1:0)-(a.pri?1:0)}).forEach(function(x){h+=card(x,x.st==="wait"?'<button class="btn alt" data-act="pri" data-id="'+x.id+'">'+(x.pri?"ปรับเป็นทั่วไป":"ปรับเป็นด่วน")+'</button>':"")});
+ return h+'</div>';}
+function vVol(){
+ var h='<h2 style="margin-top:0">ฉันมาในฐานะ</h2><div class="seg">';
+ Object.keys(ROLES).forEach(function(k){h+='<button data-act="role" data-k="'+k+'" aria-pressed="'+(S.role===k)+'">'+ROLES[k]+'</button>'});
+ h+='</div>';
+ if(S.role==="rep")return h+vRep();
+ var mine=S.houses.filter(function(x){return x.by===ROLES[S.role]&&x.st==="done"}).length*4;
+ h+='<div class="cd" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between"><strong>ชั่วโมงกิจกรรมของฉัน (จำลอง งานละ 4 ชม.)</strong><strong>'+mine+' / 36</strong></div><div class="bar" role="img" aria-label="ชั่วโมงสะสม '+mine+' จาก 36"><i style="width:'+Math.min(100,mine/36*100)+'%"></i></div>'+(mine?'<p class="m">หลักฐานชั่วโมง (จำลอง): ออกให้ผ่านหน่วยงานที่สถานศึกษารับรอง</p>':"")+'</div>';
+ var jobs=S.houses.filter(function(x){return x.st==="wait"&&(S.role!=="elec"||x.elec)});
+ h+='<h2>งานที่เปิดรับ</h2>';
+ h+=jobs.length?'<div class="grid">'+jobs.map(function(x){return card(x,'<button class="btn" data-act="book" data-id="'+x.id+'">จองคิว</button>')}).join("")+'</div>':'<div class="empty">'+(S.role==="elec"?"ยังไม่มีบ้านที่ต้องตรวจไฟฟ้า":"ไม่มีงานที่รอ กลับไปให้แกนนำเพิ่มบ้านเข้าคิว")+'</div>';
+ var bk=S.houses.filter(function(x){return x.st==="booked"});
+ if(bk.length){h+='<h2 style="margin-top:20px">งานที่จองไว้</h2><div class="grid">';
+  bk.forEach(function(x){h+=card(x,S.open===x.id?'<div class="row"><label>ระดับน้ำสูงสุดในบ้าน (ซม.)<input id="dw" inputmode="numeric" placeholder="เช่น 80"></label><label>ค่าใช้จ่ายซ่อมและทำความสะอาด (บาท)<input id="dc" inputmode="numeric" placeholder="เช่น 3000"></label></div><label>สิ่งที่เสียหาย<input id="dd" placeholder="เช่น เครื่องใช้ไฟฟ้า"></label><label class="ck"><input type="checkbox" id="dr">ต้องซ่อมต่อหลังล้างบ้าน</label><label>ประเภทงานซ่อม<select id="dt"><option>ประตู หน้าต่าง</option><option>ระบบน้ำ</option><option>ผนัง พื้น</option><option>เฟอร์นิเจอร์</option></select></label><button class="btn" data-act="save" data-id="'+x.id+'">บันทึกข้อมูล</button>':'<button class="btn" data-act="open" data-id="'+x.id+'">บันทึกข้อมูลหลังล้าง</button>')});
+  h+='</div>';}
+ return h;}
+function vRep(){
+ var w=S.houses.filter(function(x){return x.rep==="wait"}),b=S.houses.filter(function(x){return x.rep==="booked"}),n=S.houses.filter(function(x){return x.rep==="done"}).length;
+ var h='<div class="cd" style="margin-bottom:14px"><strong>งานซ่อมที่ทำเสร็จของฉัน: '+n+' หลัง</strong><p class="m">ช่างซ่อมรับงานต่อจากทีมล้างบ้าน เช่น ประตู หน้าต่าง ระบบน้ำ เฟอร์นิเจอร์ แหล่งค่าวัสดุ เช่น กองทุนชุมชนหรือ CSR ต้องตกลงกันก่อน</p></div><h2>งานซ่อมที่เปิดรับ</h2>';
+ h+=w.length?'<div class="grid">'+w.map(function(x){return card(x,'<button class="btn" data-act="rbook" data-id="'+x.id+'">รับงานซ่อม</button>')}).join("")+'</div>':'<div class="empty">ยังไม่มีงานซ่อม ให้ทีมล้างบ้านบันทึกข้อมูลและติ๊ก “ต้องซ่อมต่อ” ก่อน</div>';
+ if(b.length){h+='<h2 style="margin-top:20px">งานซ่อมที่รับไว้</h2><div class="grid">'+b.map(function(x){return card(x,'<button class="btn" data-act="rdone" data-id="'+x.id+'">ซ่อมเสร็จ</button>')}).join("")+'</div>';}
+ return h;}
+function vData(){
+ var d=done();
+ if(!d.length)return '<div class="empty">ยังไม่มีข้อมูลหลังล้างบ้าน<br>ฐานข้อมูลของชุมชนจะเริ่มสะสมเมื่ออาสากรอกข้อมูลครั้งแรก</div>';
+ var mx=Math.max.apply(null,d.map(function(x){return x.water})),sum=d.reduce(function(a,x){return a+x.cost},0),avg=Math.round(d.reduce(function(a,x){return a+x.water},0)/d.length);
+ var h='<div class="st"><div class="sn"><b>'+d.length+'</b><span>บ้านที่ล้างเสร็จ</span></div><div class="sn"><b>'+avg+'</b><span>ระดับน้ำเฉลี่ย (ซม.)</span></div><div class="sn"><b>'+sum.toLocaleString("th-TH")+'</b><span>ค่าใช้จ่ายรวม (บาท)</span></div></div><h2>ระดับน้ำในแต่ละบ้าน</h2><div class="cd">';
+ d.forEach(function(x){h+='<div><div style="display:flex;justify-content:space-between"><span>บ้านเลขที่ '+e(x.no)+'</span><b>'+x.water+' ซม.</b></div><div class="bar"><i style="width:'+(mx?x.water/mx*100:0)+'%"></i></div></div>'});
+ h+='</div><h2 style="margin-top:18px">ข้อความสรุปสำหรับเจรจาขอเยียวยา (สร้างจากข้อมูลที่กรอก)</h2><div class="sum" id="stxt">จากการล้างบ้าน '+d.length+' หลัง ระดับน้ำสูงสุดในบ้านเฉลี่ย '+avg+' ซม. สูงสุด '+mx+' ซม. และค่าใช้จ่ายซ่อมกับทำความสะอาดรวม '+sum.toLocaleString("th-TH")+' บาท ซึ่งชุมชนเป็นผู้แบกรับเอง'+(d.filter(function(x){return x.rep}).length?' มีบ้านที่ต้องซ่อมต่อ '+d.filter(function(x){return x.rep}).length+' หลัง ซ่อมเสร็จแล้ว '+d.filter(function(x){return x.rep==="done"}).length+' หลัง':'')+'</div><button class="btn" data-act="copy">คัดลอกข้อความสรุป</button> <span class="m" id="cmsg"></span>';
+ return h;}
+function render(){
+ document.getElementById("tabs").innerHTML=TABS.map(function(t){return '<button role="tab" data-act="tab" data-k="'+t[0]+'" aria-selected="'+(S.tab===t[0])+'">'+t[1]+'</button>'}).join("");
+ document.getElementById("app").innerHTML='<div class="hint" role="status">'+hint()+'</div>'+({lead:vLead,vol:vVol,data:vData})[S.tab]();}
+document.addEventListener("click",function(ev){
+ var b=ev.target.closest("[data-act]");if(!b)return;var a=b.dataset.act,id=+b.dataset.id;
+ if(a==="tab")S.tab=b.dataset.k;
+ else if(a==="role")S.role=b.dataset.k;
+ else if(a==="reset")S=seed();
+ else if(a==="pri"){S.houses.forEach(function(x){if(x.id===id)x.pri=!x.pri})}
+ else if(a==="book"){S.houses.forEach(function(x){if(x.id===id){x.st="booked";x.by=ROLES[S.role]}})}
+ else if(a==="rbook"){S.houses.forEach(function(x){if(x.id===id)x.rep="booked"})}
+ else if(a==="rdone"){S.houses.forEach(function(x){if(x.id===id)x.rep="done"})}
+ else if(a==="open")S.open=id;
+ else if(a==="add"){var no=document.getElementById("fno").value.trim();if(!no){document.getElementById("fno").focus();return}
+  S.houses.push({id:S.next++,no:no,vil:document.getElementById("fvil").value.trim()||"-",need:document.getElementById("fneed").value,elec:document.getElementById("felec").checked,pri:document.getElementById("fpri").checked,st:"wait"});}
+ else if(a==="save"){var w=parseInt(document.getElementById("dw").value,10),c=parseInt(document.getElementById("dc").value,10);
+  if(isNaN(w)){document.getElementById("dw").focus();return}
+  S.houses.forEach(function(x){if(x.id===id){x.st="done";x.water=w;x.cost=isNaN(c)?0:c;x.dmg=document.getElementById("dd").value;if(document.getElementById("dr").checked){x.rep="wait";x.rt=document.getElementById("dt").value}}});S.open=null;}
+ else if(a==="copy"){var t=document.getElementById("stxt").textContent;var m=document.getElementById("cmsg");
+  try{navigator.clipboard.writeText(t).then(function(){m.textContent="คัดลอกแล้ว"},function(){m.textContent="คัดลอกไม่ได้ ลองเลือกข้อความแล้วคัดลอกเอง"})}catch(x){m.textContent="คัดลอกไม่ได้ ลองเลือกข้อความแล้วคัดลอกเอง"}return;}
+ render();});
+render();
+</script>
+</body>
+</html>
